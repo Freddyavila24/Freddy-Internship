@@ -16714,3 +16714,171 @@ img {
 .no-cursor {
   cursor: not-allowed;
 }
+
+/* ================================================== */
+/* Hot Collections - Responsive Carousel */
+/* ================================================== */
+
+#section-collections .slick-slider {
+  width: 100%;
+  min-width: 0;
+  padding: 0 20px;
+}
+
+/* Card spacing */
+#section-collections .collection-slide {
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+/* NFT images */
+#section-collections .nft_wrap img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* Arrow styling */
+#section-collections .slick-prev:before,
+#section-collections .slick-next:before {
+  color: #8364e2;
+  font-size: 25px;
+  opacity: 1;
+}
+
+/* Left arrow */
+#section-collections .slick-prev {
+  left: 0;
+  z-index: 10;
+}
+
+/* Right arrow */
+#section-collections .slick-next {
+  right: 0;
+  z-index: 10;
+}
+
+/* Arrow hover effect */
+#section-collections .slick-prev:hover:before,
+#section-collections .slick-next:hover:before {
+  color: #5e3fc4;
+}
+
+/* Navigation dots */
+#section-collections .slick-dots {
+  bottom: -30px;
+}
+
+#section-collections .slick-dots li.slick-active button:before {
+  color: #8364e2;
+}
+
+/* ================================================== */
+/* Hot Collections - Loading Skeleton */
+/* ================================================== */
+
+#section-collections .skeleton {
+  background: #e5e7eb;
+  border-radius: 8px;
+  animation: skeleton-loading 1.2s ease-in-out infinite;
+}
+
+/* NFT image placeholder */
+#section-collections .skeleton-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+}
+
+/* Author profile placeholder */
+#section-collections .skeleton-avatar {
+  width: 50px;
+  height: 50px;
+  border: 4px solid white;
+  border-radius: 50%;
+  position: relative;
+  margin: -25px auto 10px;
+}
+
+/* NFT title placeholder */
+#section-collections .skeleton-title {
+  width: 65%;
+  height: 18px;
+  margin: 10px auto;
+}
+
+/* NFT code placeholder */
+#section-collections .skeleton-code {
+  width: 35%;
+  height: 12px;
+  margin: 10px auto;
+}
+
+/* Loading animation */
+@keyframes skeleton-loading {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Small laptops */
+@media (max-width: 1024px) {
+  #section-collections .collection-slide {
+    padding: 0 10px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  #section-collections .collection-slide {
+    padding: 0 8px;
+  }
+
+  #section-collections .slick-prev:before,
+  #section-collections .slick-next:before {
+    font-size: 22px;
+  }
+
+  #section-collections h2 {
+    font-size: 28px;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 480px) {
+  #section-collections .slick-slider {
+    padding: 0 24px;
+  }
+
+  #section-collections .collection-slide {
+    padding: 0 5px;
+  }
+
+  #section-collections .slick-prev:before,
+  #section-collections .slick-next:before {
+    font-size: 20px;
+  }
+
+  #section-collections h2 {
+    font-size: 24px;
+  }
+
+  #section-collections .nft_coll_info h4 {
+    font-size: 16px;
+  }
+}
+
+/* Extra small mobile devices */
+@media (max-width: 375px) {
+  #section-collections .collection-slide {
+    padding: 0 3px;
+  }
+
+  #section-collections h2 {
+    font-size: 22px;
+  }
+}
