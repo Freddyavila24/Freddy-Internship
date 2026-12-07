@@ -16714,3 +16714,44 @@ img {
 .no-cursor {
   cursor: not-allowed;
 }
+/* Top Sellers Skeleton Loading */
+
+.seller-skeleton {
+  background: linear-gradient(
+    90deg,
+    #e5e5e5 25%,
+    #f5f5f5 50%,
+    #e5e5e5 75%
+  );
+  background-size: 200% 100%;
+  animation: seller-loading 1.5s infinite linear;
+}
+
+.skeleton-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+.skeleton-name {
+  width: 100px;
+  height: 14px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.skeleton-price {
+  width: 65px;
+  height: 12px;
+  border-radius: 4px;
+}
+
+@keyframes seller-loading {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
