@@ -1,10 +1,65 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import AuthorBanner from "../images/author_banner.jpg";
 import AuthorItems from "../components/author/AuthorItems";
-import { Link } from "react-router-dom";
-import AuthorImage from "../images/author_thumbnail.jpg";
+import axios from "axios";
 
 const Author = () => {
+  const [author, setAuthor] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [following, setFollowing] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  // Fetch Author API
+  useEffect(() => {
+    let isMounted = true;
+
+    async function fetchAuthor() {
+      try {
+        const response = await axios.get(
+          "https://us-central1-nft-cloud-functions.cloudfunctions.net/authors?author=73855012",
+        );
+
+        if (isMounted) {
+          setAuthor(response.data);
+        }
+      } catch (error) {
+        if (isMounted) {
+          setError("Failed to load author information.");
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    fetchAuthor();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  // Follow and unfollow author
+  const handleFollow = () => {
+    setFollowing((prev) => !prev);
+  };
+
+  // Dynamic follower count
+  const followers = Number(author?.followers ?? 0) + (following ? 1 : 0);
+
+  // Copy wallet address
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(author.address);
+      setCopied(true);
+    } catch (error) {
+      setCopied(false);
+      alert("Failed to copy wallet address.");
+    }
+  };
+
   return (
     <div id="wrapper">
       <div className="no-bottom no-top" id="content">
@@ -22,40 +77,90 @@ const Author = () => {
           <div className="container">
             <div className="row">
               <div className="col-md-12">
-                <div className="d_profile de-flex">
-                  <div className="de-flex-col">
-                    <div className="profile_avatar">
-                      <img src={AuthorImage} alt="" />
+                {loading ? (
+                  <div className="d_profile de-flex">
+                    <div className="de-flex-col">
+                      <div className="profile_avatar">
+                        <div className="skeleton author__skeleton--avatar"></div>
 
-                      <i className="fa fa-check"></i>
-                      <div className="profile_name">
-                        <h4>
-                          Monica Lucas
-                          <span className="profile_username">@monicaaaa</span>
-                          <span id="wallet" className="profile_wallet">
-                            UDHUHWudhwd78wdt7edb32uidbwyuidhg7wUHIFUHWewiqdj87dy7
-                          </span>
-                          <button id="btn_copy" title="Copy Text">
-                            Copy
-                          </button>
-                        </h4>
+                        <div className="profile_name">
+                          <div className="skeleton author__skeleton--name"></div>
+                          <div className="skeleton author__skeleton--username"></div>
+                          <div className="skeleton author__skeleton--wallet"></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="profile_follow de-flex">
+                      <div className="de-flex-col">
+                        <div className="skeleton author__skeleton--followers"></div>
+                        <div className="skeleton author__skeleton--button"></div>
                       </div>
                     </div>
                   </div>
-                  <div className="profile_follow de-flex">
+                ) : error ? (
+                  <p>{error}</p>
+                ) : author ? (
+                  <div className="d_profile de-flex">
                     <div className="de-flex-col">
-                      <div className="profile_follower">573 followers</div>
-                      <Link to="#" className="btn-main">
-                        Follow
-                      </Link>
+                      <div className="profile_avatar">
+                        <img src={author.authorImage} alt={author.authorName} />
+
+                        <i className="fa fa-check"></i>
+
+                        <div className="profile_name">
+                          <h4>
+                            {author.authorName}
+
+                            <span className="profile_username">
+                              @{author.tag}
+                            </span>
+
+                            <span id="wallet" className="profile_wallet">
+                              {author.address}
+                            </span>
+
+                            <button
+                              id="btn_copy"
+                              title="Copy Text"
+                              onClick={handleCopy}
+                            >
+                              {copied ? "Copied!" : "Copy"}
+                            </button>
+                          </h4>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="profile_follow de-flex">
+                      <div className="de-flex-col">
+                        <div className="profile_follower">
+                          {followers} followers
+                        </div>
+
+                        <button
+                          className="btn-main"
+                          onClick={handleFollow}
+                          aria-pressed={following}
+                        >
+                          {following ? "Following" : "Follow"}
+                        </button>
+                      </div>
                     </div>
                   </div>
-                </div>
+                ) : (
+                  <p>Author not found.</p>
+                )}
               </div>
 
               <div className="col-md-12">
                 <div className="de_tab tab_simple">
-                  <AuthorItems />
+                  <AuthorItems
+                    items={author?.nftCollection ?? []}
+                    author={author}
+                    loading={loading}
+                    error={error}
+                  />
                 </div>
               </div>
             </div>
