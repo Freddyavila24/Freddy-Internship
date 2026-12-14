@@ -1,3 +1,4 @@
+
 import React from "react";
 import { Link, useParams } from "react-router-dom";
 
@@ -7,20 +8,30 @@ const AuthorItems = ({ items = [], author, loading, error }) => {
   // Skeleton loading state
   if (loading) {
     return (
-      <div className="de_tab_content">
+      <div className="de_tab_content author-items">
         <div className="tab-1">
           <div className="row">
             {new Array(8).fill(0).map((_, index) => (
-              <div className="col-lg-3 col-md-6 col-sm-6 col-xs-12" key={index}>
-                <div className="nft__item">
+              <div
+                className="col-lg-3 col-md-6 col-sm-6 col-12"
+                key={index}
+              >
+                <div className="nft__item author-skeleton-card">
+                  {/* Author profile skeleton */}
                   <div className="skeleton author-item__skeleton--avatar"></div>
 
+                  {/* NFT image skeleton */}
                   <div className="skeleton author-item__skeleton--image"></div>
 
                   <div className="nft__item_info">
+                    {/* NFT title skeleton */}
                     <div className="skeleton author-item__skeleton--title"></div>
 
-                    <div className="skeleton author-item__skeleton--price"></div>
+                    {/* NFT price and likes skeleton */}
+                    <div className="author-skeleton-bottom">
+                      <div className="skeleton author-item__skeleton--price"></div>
+                      <div className="skeleton author-item__skeleton--likes"></div>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -41,15 +52,19 @@ const AuthorItems = ({ items = [], author, loading, error }) => {
     return <p>No NFTs found for this author.</p>;
   }
 
+  // Display author NFT collection
   return (
-    <div className="de_tab_content">
+    <div className="de_tab_content author-items">
       <div className="tab-1">
         <div className="row">
           {items.map((item) => {
             const nftId = item.nftId ?? item.id;
 
             return (
-              <div className="col-lg-3 col-md-6 col-sm-6 col-xs-12" key={nftId}>
+              <div
+                className="col-lg-3 col-md-6 col-sm-6 col-12"
+                key={nftId}
+              >
                 <div className="nft__item" data-aos="fade-up">
                   <div className="author_list_pp">
                     <Link to={`/author/${id}`}>
@@ -99,7 +114,9 @@ const AuthorItems = ({ items = [], author, loading, error }) => {
                       <h4>{item.title}</h4>
                     </Link>
 
-                    <div className="nft__item_price">{item.price} ETH</div>
+                    <div className="nft__item_price">
+                      {item.price} ETH
+                    </div>
 
                     <div className="nft__item_like">
                       <i className="fa fa-heart"></i>
