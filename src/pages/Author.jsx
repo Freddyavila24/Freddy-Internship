@@ -2,44 +2,57 @@ import React, { useEffect, useState } from "react";
 import AuthorBanner from "../images/author_banner.jpg";
 import AuthorItems from "../components/author/AuthorItems";
 import axios from "axios";
+import { useParams } from "react-router-dom";
 
 const Author = () => {
+  const { id } = useParams ();
   const [author, setAuthor] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [following, setFollowing] = useState(false);
   const [copied, setCopied] = useState(false);
-
   // Fetch Author API
-  useEffect(() => {
-    let isMounted = true;
+ useEffect(() => {
+  let isMounted = true;
 
-    async function fetchAuthor() {
-      try {
-        const response = await axios.get(
-          "https://us-central1-nft-cloud-functions.cloudfunctions.net/authors?author=73855012",
-        );
+  setLoading(true);
+  setError(null);
+  setAuthor(null);
 
-        if (isMounted) {
-          setAuthor(response.data);
-        }
-      } catch (error) {
-        if (isMounted) {
-          setError("Failed to load author information.");
-        }
-      } finally {
-        if (isMounted) {
-          setLoading(false);
-        }
+  async function fetchAuthor() {
+    try {
+      console.log("Author ID:", id);
+
+      const response = await axios.get(
+        `https://us-central1-nft-cloud-functions.cloudfunctions.net/authors?author=${id}`
+      );
+
+      console.log("API Status:", response.status);
+      console.log("Author API:", response.data);
+      console.log("NFT Collection:", response.data?.nftCollection);
+
+      if (isMounted) {
+        setAuthor(response.data);
+      }
+    } catch (error) {
+      console.error("API Error:", error);
+
+      if (isMounted) {
+        setError("Failed to load author information.");
+      }
+    } finally {
+      if (isMounted) {
+        setLoading(false);
       }
     }
+  }
 
-    fetchAuthor();
+  fetchAuthor();
 
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+  return () => {
+    isMounted = false;
+  };
+}, [id]);
 
   // Follow and unfollow author
   const handleFollow = () => {

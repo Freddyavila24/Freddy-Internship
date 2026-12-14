@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from "react";
 import EthImage from "../images/ethereum.svg";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import axios from "axios";
 
 const ItemDetails = () => {
+  const { id } = useParams();
   const [itemDetails, setItemDetails] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -12,7 +13,7 @@ const ItemDetails = () => {
     async function fetchItemDetails() {
       try {
         const response = await axios.get(
-          "https://us-central1-nft-cloud-functions.cloudfunctions.net/itemDetails?nftId=17914494",
+          `https://us-central1-nft-cloud-functions.cloudfunctions.net/itemDetails?nftId=${id}`,
         );
         console.log("Full Response", response);
         console.log("APi Data", response.data);
@@ -25,11 +26,11 @@ const ItemDetails = () => {
       }
     }
     fetchItemDetails();
-  }, []);
+  }, [id]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, []);
+  }, [id]);
 
   // Skeleton loading state
   if (loading) {
@@ -131,7 +132,7 @@ const ItemDetails = () => {
                       <h6>Owner</h6>
                       <div className="item_author">
                         <div className="author_list_pp">
-                          <Link to="/author">
+                          <Link to={`/author/${itemDetails.ownerId}`}>
                             <img
                               className="lazy"
                               src={itemDetails.ownerImage}
@@ -141,7 +142,9 @@ const ItemDetails = () => {
                           </Link>
                         </div>
                         <div className="author_list_info">
-                          <Link to="/author">{itemDetails.ownerName}</Link>
+                          <Link to={`/author/${itemDetails.ownerId}`}>
+                            {itemDetails.ownerName}
+                          </Link>
                         </div>
                       </div>
                     </div>
@@ -152,7 +155,7 @@ const ItemDetails = () => {
                       <h6>Creator</h6>
                       <div className="item_author">
                         <div className="author_list_pp">
-                          <Link to="/author">
+                          <Link to={`/author/${itemDetails.creatorId}`}>
                             <img
                               className="lazy"
                               src={itemDetails.creatorImage}
@@ -162,8 +165,8 @@ const ItemDetails = () => {
                           </Link>
                         </div>
                         <div className="author_list_info">
-                          <Link to="/author">
-                            {itemDetails.creatorNameName}
+                          <Link to={`/author/${itemDetails.ownerId}`}>
+                            {itemDetails.creatorName}
                           </Link>
                         </div>
                       </div>
