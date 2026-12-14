@@ -1,4 +1,3 @@
-
 import React from "react";
 import { Link, useParams } from "react-router-dom";
 
@@ -12,10 +11,7 @@ const AuthorItems = ({ items = [], author, loading, error }) => {
         <div className="tab-1">
           <div className="row">
             {new Array(8).fill(0).map((_, index) => (
-              <div
-                className="col-lg-3 col-md-6 col-sm-6 col-12"
-                key={index}
-              >
+              <div className="col-lg-3 col-md-6 col-sm-6 col-12" key={index}>
                 <div className="nft__item author-skeleton-card">
                   {/* Author profile skeleton */}
                   <div className="skeleton author-item__skeleton--avatar"></div>
@@ -61,10 +57,7 @@ const AuthorItems = ({ items = [], author, loading, error }) => {
             const nftId = item.nftId ?? item.id;
 
             return (
-              <div
-                className="col-lg-3 col-md-6 col-sm-6 col-12"
-                key={nftId}
-              >
+              <div className="col-lg-3 col-md-6 col-sm-6 col-12" key={nftId}>
                 <div className="nft__item" data-aos="fade-up">
                   <div className="author_list_pp">
                     <Link to={`/author/${id}`}>
@@ -85,17 +78,29 @@ const AuthorItems = ({ items = [], author, loading, error }) => {
                         <div className="nft__item_share">
                           <h4>Share</h4>
 
-                          <a href="" target="_blank" rel="noreferrer">
+                          <button
+                            type="button"
+                            aria-label="Share on Facebook"
+                            disabled
+                          >
                             <i className="fa fa-facebook fa-lg"></i>
-                          </a>
+                          </button>
 
-                          <a href="" target="_blank" rel="noreferrer">
+                          <button
+                            type="button"
+                            aria-label="Share on Twitter"
+                            disabled
+                          >
                             <i className="fa fa-twitter fa-lg"></i>
-                          </a>
+                          </button>
 
-                          <a href="">
+                          <button
+                            type="button"
+                            aria-label="Share by email"
+                            disabled
+                          >
                             <i className="fa fa-envelope fa-lg"></i>
-                          </a>
+                          </button>
                         </div>
                       </div>
                     </div>
@@ -114,9 +119,7 @@ const AuthorItems = ({ items = [], author, loading, error }) => {
                       <h4>{item.title}</h4>
                     </Link>
 
-                    <div className="nft__item_price">
-                      {item.price} ETH
-                    </div>
+                    <div className="nft__item_price">{item.price} ETH</div>
 
                     <div className="nft__item_like">
                       <i className="fa fa-heart"></i>

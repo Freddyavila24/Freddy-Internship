@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
@@ -10,14 +9,14 @@ const NewItems = () => {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [currentTime, setCurrentTime] = useState(Date.now())
+  const [currentTime, setCurrentTime] = useState(Date.now());
 
   // Fetch New Items API
   useEffect(() => {
     async function fetchItems() {
       try {
         const response = await axios.get(
-          "https://us-central1-nft-cloud-functions.cloudfunctions.net/newItems"
+          "https://us-central1-nft-cloud-functions.cloudfunctions.net/newItems",
         );
 
         console.log("First NFT:", response.data[0]);
@@ -33,43 +32,39 @@ const NewItems = () => {
   }, []);
 
   // Update countdown every second
-useEffect(() => {
-  const timer = setInterval(() => {
-    setCurrentTime(Date.now());
-  }, 1000);
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentTime(Date.now());
+    }, 1000);
 
-  return () => clearInterval(timer);
-}, []);
+    return () => clearInterval(timer);
+  }, []);
 
-// Calculate remaining time
-const getCountdown = (expiryDate) => {
-  if (expiryDate == null) {
-    return "No expiration";
-  }
+  // Calculate remaining time
+  const getCountdown = (expiryDate) => {
+    if (expiryDate == null) {
+      return "No expiration";
+    }
 
-  const endTime = new Date(expiryDate).getTime();
-  const difference = endTime - currentTime;
+    const endTime = new Date(expiryDate).getTime();
+    const difference = endTime - currentTime;
 
-  if (Number.isNaN(endTime)) {
-    return "Invalid date";
-  }
+    if (Number.isNaN(endTime)) {
+      return "Invalid date";
+    }
 
-  if (difference <= 0) {
-    return "Expired";
-  }
+    if (difference <= 0) {
+      return "Expired";
+    }
 
-  const hours = Math.floor(difference / (1000 * 60 * 60));
+    const hours = Math.floor(difference / (1000 * 60 * 60));
 
-  const minutes = Math.floor(
-    (difference / (1000 * 60)) % 60
-  );
+    const minutes = Math.floor((difference / (1000 * 60)) % 60);
 
-  const seconds = Math.floor(
-    (difference / 1000) % 60
-  );
+    const seconds = Math.floor((difference / 1000) % 60);
 
-  return `${hours}h ${minutes}m ${seconds}s`;
-};
+    return `${hours}h ${minutes}m ${seconds}s`;
+  };
 
   // Responsive carousel settings
   const settings = {
@@ -105,7 +100,6 @@ const getCountdown = (expiryDate) => {
     <section id="section-items" className="no-bottom">
       <div className="container">
         <div className="row">
-
           {/* Section Title */}
           <div className="col-lg-12">
             <div className="text-center">
@@ -117,7 +111,9 @@ const getCountdown = (expiryDate) => {
           {/* New Items Carousel */}
           <div className="col-lg-12" aria-busy={loading}>
             {error ? (
-              <p className="text-center" role="alert">{error}</p>
+              <p className="text-center" role="alert">
+                {error}
+              </p>
             ) : !loading && items.length === 0 ? (
               <p className="text-center">No items available.</p>
             ) : (
@@ -131,7 +127,6 @@ const getCountdown = (expiryDate) => {
                         aria-hidden="true"
                       >
                         <div className="nft__item">
-
                           <div className="skeleton skeleton__author"></div>
 
                           <div className="skeleton skeleton__countdown"></div>
@@ -145,7 +140,6 @@ const getCountdown = (expiryDate) => {
 
                             <div className="skeleton skeleton__likes"></div>
                           </div>
-
                         </div>
                       </div>
                     ))
@@ -153,7 +147,6 @@ const getCountdown = (expiryDate) => {
                       // Dynamic NFT Cards
                       <div className="new-item__slide" key={item.id}>
                         <div className="nft__item">
-
                           {/* Author Image */}
                           <div className="author_list_pp">
                             <Link
@@ -173,7 +166,7 @@ const getCountdown = (expiryDate) => {
 
                           {/* Countdown Timer */}
                           <div className="de_countdown">
-                             {getCountdown(item.expiryDate)}
+                            {getCountdown(item.expiryDate)}
                           </div>
 
                           {/* NFT Image */}
@@ -185,25 +178,29 @@ const getCountdown = (expiryDate) => {
                                 <div className="nft__item_share">
                                   <h4>Share</h4>
 
-                                  <a
-                                    href=""
-                                    target="_blank"
-                                    rel="noreferrer"
+                                  <button
+                                    type="button"
+                                    aria-label="Share on Facebook"
+                                    disabled
                                   >
                                     <i className="fa fa-facebook fa-lg"></i>
-                                  </a>
+                                  </button>
 
-                                  <a
-                                    href=""
-                                    target="_blank"
-                                    rel="noreferrer"
+                                  <button
+                                    type="button"
+                                    aria-label="Share on Twitter"
+                                    disabled
                                   >
                                     <i className="fa fa-twitter fa-lg"></i>
-                                  </a>
+                                  </button>
 
-                                  <a href="">
+                                  <button
+                                    type="button"
+                                    aria-label="Share by email"
+                                    disabled
+                                  >
                                     <i className="fa fa-envelope fa-lg"></i>
-                                  </a>
+                                  </button>
                                 </div>
                               </div>
                             </div>
@@ -233,14 +230,12 @@ const getCountdown = (expiryDate) => {
                               <span>{item.likes}</span>
                             </div>
                           </div>
-
                         </div>
                       </div>
                     ))}
               </Slider>
             )}
           </div>
-
         </div>
       </div>
     </section>
