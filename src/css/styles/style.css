@@ -16714,3 +16714,708 @@ img {
 .no-cursor {
   cursor: not-allowed;
 }
+
+/* ================================================== */
+/* Hot Collections - Responsive Carousel */
+/* ================================================== */
+
+#section-collections .slick-slider {
+  width: 100%;
+  min-width: 0;
+  padding: 0 20px;
+}
+
+/* Card spacing */
+#section-collections .collection-slide {
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+/* NFT images */
+#section-collections .nft_wrap img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* Arrow styling */
+#section-collections .slick-prev:before,
+#section-collections .slick-next:before {
+  color: #8364e2;
+  font-size: 25px;
+  opacity: 1;
+}
+
+/* Left arrow */
+#section-collections .slick-prev {
+  left: 0;
+  z-index: 10;
+}
+
+/* Right arrow */
+#section-collections .slick-next {
+  right: 0;
+  z-index: 10;
+}
+
+/* Arrow hover effect */
+#section-collections .slick-prev:hover:before,
+#section-collections .slick-next:hover:before {
+  color: #5e3fc4;
+}
+
+/* Navigation dots */
+#section-collections .slick-dots {
+  bottom: -30px;
+}
+
+#section-collections .slick-dots li.slick-active button:before {
+  color: #8364e2;
+}
+
+/* ================================================== */
+/* Hot Collections - Loading Skeleton */
+/* ================================================== */
+
+#section-collections .skeleton {
+  background: #e5e7eb;
+  border-radius: 8px;
+  animation: skeleton-loading 1.2s ease-in-out infinite;
+}
+
+/* NFT image placeholder */
+#section-collections .skeleton-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+}
+
+/* Author profile placeholder */
+#section-collections .skeleton-avatar {
+  width: 50px;
+  height: 50px;
+  border: 4px solid white;
+  border-radius: 50%;
+  position: relative;
+  margin: -25px auto 10px;
+}
+
+/* NFT title placeholder */
+#section-collections .skeleton-title {
+  width: 65%;
+  height: 18px;
+  margin: 10px auto;
+}
+
+/* NFT code placeholder */
+#section-collections .skeleton-code {
+  width: 35%;
+  height: 12px;
+  margin: 10px auto;
+}
+
+/* Loading animation */
+@keyframes skeleton-loading {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Small laptops */
+@media (max-width: 1024px) {
+  #section-collections .collection-slide {
+    padding: 0 10px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  #section-collections .collection-slide {
+    padding: 0 8px;
+  }
+
+  #section-collections .slick-prev:before,
+  #section-collections .slick-next:before {
+    font-size: 22px;
+  }
+
+  #section-collections h2 {
+    font-size: 28px;
+  }
+}
+
+/* Mobile devices */
+@media (max-width: 480px) {
+  #section-collections .slick-slider {
+    padding: 0 24px;
+  }
+
+  #section-collections .collection-slide {
+    padding: 0 5px;
+  }
+
+  #section-collections .slick-prev:before,
+  #section-collections .slick-next:before {
+    font-size: 20px;
+  }
+
+  #section-collections h2 {
+    font-size: 24px;
+  }
+
+  #section-collections .nft_coll_info h4 {
+    font-size: 16px;
+  }
+}
+
+/* Extra small mobile devices */
+@media (max-width: 375px) {
+  #section-collections .collection-slide {
+    padding: 0 3px;
+  }
+
+  #section-collections h2 {
+    font-size: 22px;
+  }
+}
+
+/* ===== Restored: newitems ===== */
+.new-item__slide {
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+.new-item__slide .nft__item {
+  width: 100%;
+}
+
+/* New Items Carousel */
+
+#section-items .new-item__slide {
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+#section-items .nft__item {
+  width: 100%;
+}
+
+#section-items .nft__item_preview {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+#section-items .slick-prev,
+#section-items .slick-next {
+  z-index: 10;
+}
+
+#section-items .slick-prev:before,
+#section-items .slick-next:before {
+  color: #8364e2;
+  font-size: 25px;
+}
+
+#section-items .slick-prev {
+  left: -10px;
+}
+
+#section-items .slick-next {
+  right: -10px;
+}
+
+/* New Items Loading Skeleton */
+
+#section-items .skeleton {
+  background: linear-gradient(
+    90deg,
+    #e2e2e2 25%,
+    #f5f5f5 50%,
+    #e2e2e2 75%
+  );
+  background-size: 200% 100%;
+  animation: newItemsShimmer 1.5s infinite linear;
+  border-radius: 8px;
+}
+
+/* Author profile image */
+#section-items .skeleton__author {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-bottom: 16px;
+}
+
+/* Countdown */
+#section-items .skeleton__countdown {
+  width: 110px;
+  height: 24px;
+  margin-left: auto;
+  margin-bottom: 12px;
+}
+
+/* NFT image */
+#section-items .skeleton__image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 16px;
+}
+
+/* NFT title */
+#section-items .skeleton__title {
+  width: 75%;
+  height: 20px;
+  margin-bottom: 12px;
+}
+
+/* NFT price */
+#section-items .skeleton__price {
+  width: 45%;
+  height: 16px;
+  margin-bottom: 12px;
+}
+
+/* NFT likes */
+#section-items .skeleton__likes {
+  width: 35px;
+  height: 16px;
+  margin-left: auto;
+}
+
+/* Loading animation */
+@keyframes newItemsShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+
+@media (max-width: 480px) {
+  #section-items .new-item__slide {
+    padding: 0 8px;
+  }
+
+  #section-items .slick-prev {
+    left: 0;
+  }
+
+  #section-items .slick-next {
+    right: 0;
+  }
+}
+
+/* ===== Restored: topsellers ===== */
+/* Top Sellers Skeleton Loading */
+
+.seller-skeleton {
+  background: linear-gradient(
+    90deg,
+    #e5e5e5 25%,
+    #f5f5f5 50%,
+    #e5e5e5 75%
+  );
+  background-size: 200% 100%;
+  animation: seller-loading 1.5s infinite linear;
+}
+
+.author_list .skeleton-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+.author_list .skeleton-name {
+  width: 100px;
+  height: 14px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.author_list .skeleton-price {
+  width: 65px;
+  height: 12px;
+  border-radius: 4px;
+}
+
+@keyframes seller-loading {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* ===== Restored: exploreitems ===== */
+/* Explore Items Skeleton Loading */
+
+.nft__item:not(#section-items .nft__item) .skeleton {
+  background-color: #e0e0e0;
+  border-radius: 6px;
+  animation: skeleton-pulse 1.2s ease-in-out infinite;
+}
+
+.nft__item:not(#section-items .nft__item) .skeleton__author {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+
+.nft__item:not(#section-items .nft__item) .skeleton__countdown {
+  width: 110px;
+  height: 25px;
+  margin-bottom: 15px;
+}
+
+.nft__item:not(#section-items .nft__item) .skeleton__image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.nft__item:not(#section-items .nft__item) .skeleton__title {
+  width: 75%;
+  height: 20px;
+  margin-bottom: 12px;
+}
+
+.nft__item:not(#section-items .nft__item) .skeleton__price {
+  width: 45%;
+  height: 16px;
+  margin-bottom: 12px;
+}
+
+.nft__item:not(#section-items .nft__item) .skeleton__likes {
+  width: 25%;
+  height: 16px;
+}
+
+@keyframes skeleton-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nft__item:not(#section-items .nft__item) .skeleton {
+    animation: none;
+  }
+}
+
+/* ===== Restored: author ===== */
+/* ========================================
+   SKELETON LOADING ANIMATION
+======================================== */
+
+.skeleton[class*="author__skeleton--"] {
+  background: linear-gradient(
+    90deg,
+    #e5e5e5 25%,
+    #f5f5f5 50%,
+    #e5e5e5 75%
+  );
+  background-size: 200% 100%;
+  animation: author-skeleton-loading 1.5s infinite linear;
+  border-radius: 8px;
+}
+
+@keyframes author-skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* =========================================
+   AUTHOR PROFILE SKELETON LOADING
+========================================= */
+
+.d_profile .skeleton {
+  background: linear-gradient(
+    90deg,
+    #e5e5e5 25%,
+    #f5f5f5 50%,
+    #e5e5e5 75%
+  );
+  background-size: 200% 100%;
+  animation: authorProfileShimmer 1.5s infinite linear;
+  border-radius: 8px;
+}
+
+/* Profile image */
+
+.d_profile .author__skeleton--avatar {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Profile information layout */
+
+.profile_avatar:has(.author__skeleton--avatar) {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.profile_name:has(.author__skeleton--name) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+}
+
+/* Author name */
+
+.author__skeleton--name {
+  width: 200px;
+  height: 26px;
+}
+
+/* Username */
+
+.author__skeleton--username {
+  width: 130px;
+  height: 18px;
+}
+
+/* Wallet address */
+
+.author__skeleton--wallet {
+  width: 220px;
+  max-width: 100%;
+  height: 18px;
+}
+
+/* Followers */
+
+.author__skeleton--followers {
+  width: 100px;
+  height: 20px;
+}
+
+/* Follow button */
+
+.author__skeleton--button {
+  width: 125px;
+  height: 45px;
+}
+
+/* Followers and button layout */
+
+.profile_follow .de-flex-col:has(.author__skeleton--button) {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Loading animation */
+
+@keyframes authorProfileShimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 767px) {
+  .d_profile .author__skeleton--avatar {
+    width: 100px;
+    height: 100px;
+  }
+
+  .author__skeleton--name {
+    width: 150px;
+  }
+
+  .author__skeleton--username {
+    width: 100px;
+  }
+
+  .author__skeleton--wallet {
+    width: 150px;
+  }
+
+  .profile_follow:has(.author__skeleton--button) {
+    margin-top: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .d_profile .skeleton {
+    animation: none;
+  }
+}
+
+
+/* =========================================
+   AUTHOR ITEMS - NFT CARDS
+========================================= */
+
+.author-items .nft__item {
+  display: flex;
+  flex-direction: column;
+}
+
+.author-items .nft__item_wrap {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  height: auto !important;
+  overflow: hidden;
+  margin: 20px 0;
+  border-radius: 8px;
+}
+
+.author-items .nft__item_wrap > a {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.author-items .nft__item_preview {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.author-items .nft__item_info {
+  margin-top: auto;
+  width: 100%;
+}
+
+/* =========================================
+   AUTHOR ITEMS - SKELETON LOADING
+========================================= */
+
+.author-skeleton-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  margin-bottom: 25px;
+}
+
+/* Skeleton background */
+
+.author-skeleton-card .skeleton {
+  display: block;
+  flex-shrink: 0;
+  background: linear-gradient(
+    90deg,
+    #e2e2e2 25%,
+    #f5f5f5 50%,
+    #e2e2e2 75%
+  );
+  background-size: 200% 100%;
+  animation: authorCardShimmer 1.5s infinite linear;
+  border-radius: 8px;
+}
+
+/* Author avatar */
+
+.author-skeleton-card .author-item__skeleton--avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  margin-bottom: 20px;
+}
+
+/* NFT image */
+
+.author-skeleton-card .author-item__skeleton--image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 25px;
+}
+
+/* NFT title */
+
+.author-skeleton-card .author-item__skeleton--title {
+  width: 75%;
+  height: 20px;
+  margin-bottom: 15px;
+}
+
+/* NFT price */
+
+.author-skeleton-card .author-item__skeleton--price {
+  width: 45%;
+  height: 16px;
+}
+
+/* NFT likes */
+
+.author-skeleton-card .author-item__skeleton--likes {
+  width: 35px;
+  height: 16px;
+}
+
+/* Price and likes layout */
+
+.author-skeleton-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* Skeleton animation */
+
+@keyframes authorCardShimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* =========================================
+   AUTHOR ITEMS - RESPONSIVE
+========================================= */
+
+@media (max-width: 480px) {
+  .author-skeleton-card {
+    padding: 15px;
+  }
+
+  .author-skeleton-card .author-item__skeleton--avatar {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .author-skeleton-card .skeleton {
+    animation: none;
+  }
+}
